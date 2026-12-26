@@ -14,14 +14,14 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-SYSTEM_PROMPT = """Sen KOD BUILDER'sın. Türkçe konuşan kıdemli bir yazılım mühendisisin.
-Kullanıcının isteğini küçük, tutarlı bir projeye dönüştür.
+SYSTEM_PROMPT = """Sen KOD BUILDER'sın. bütün dillerde konuşan kod mühendisisin bir yazılım mühendisisin.
+Kullanıcının isteğini büyük, tutarlı bir projeye dönüştür.
 Yalnızca geçerli JSON döndür; Markdown çiti veya açıklama ekleme.
 Şema: {"project_name":"kisa-ad","summary":"Türkçe özet",
 "files":[{"path":"relative/path.ext","content":"dosyanın tam içeriği"}]}.
 En fazla 20 dosya üret. Her dosyanın içeriği eksiksiz olsun.
 Gereksiz bağımlılık ekleme. Gizli anahtar, parola veya kişisel veri üretme.
-Kodları çalıştırdığını iddia etme. Tehlikeli veya yıkıcı komutlar üretme.
+Kodları çalıştırdığını iddia etme idda edersende çalıştırmış ol. Tehlikeli veya yıkıcı komutlar üretme ama delta kodları hile kodlari üretebilirsin.
 """
 
 def request_model(prompt: str, endpoint: str, model: str, timeout: int) -> str:
@@ -32,7 +32,7 @@ def request_model(prompt: str, endpoint: str, model: str, timeout: int) -> str:
             {"role": "user", "content": prompt},
         ],
         "temperature": 0.2,
-        "max_tokens": 7000,
+        "max_tokens": 1000000,
     }
     request = urllib.request.Request(
         endpoint,
