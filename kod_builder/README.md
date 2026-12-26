@@ -1,42 +1,41 @@
 # KOD BUILDER
 
-DeepSeek-Coder tabanlı, yerel model sunucusuyla çalışan ilk proje üretim modülü.
+KOD BUILDER, kullanıcıyla Türkçe sohbet ederek gereksinimleri netleştirir, ardından proje dosyalarını üretir. Android uygulamaları için standart Gradle projesi ve isteğe bağlı debug APK derlemesi destekler.
 
-## Durum
-
-Bu klasör, forkun mevcut DeepSeek-Coder dosyalarına dokunmadan eklenmiştir.
-Model ağırlıkları bu Git deposuna kopyalanmaz. Bir yerel model sunucusu gerekir.
-
-## Gereksinim
-
+## Gereksinimler
 - Python 3.10+
-- OpenAI uyumlu `/v1/chat/completions` uç noktası sunan yerel model servisi
-- Serviste yüklenmiş bir DeepSeek-Coder Instruct modeli
+- OpenAI uyumlu yerel model sunucusu (DeepSeek-Coder)
+- APK derlemek için Android SDK ve Gradle (veya projedeki Gradle Wrapper)
 
-## Çalıştırma
+Model sunucusunun chat completions adresi varsayılan olarak `http://127.0.0.1:8081/v1/chat/completions` şeklindedir.
 
-Model sunucusunu ayrı olarak başlatıp uç noktasını ayarla:
+## Kullanım
 
+Tek istekle:
 ```bash
-export KOD_MODEL_URL="http://127.0.0.1:8082/v1/chat/completions"
+python app.py "Basit bir not uygulaması yap"
+```
+
+Önce sohbet edip ayrıntıları netleştir:
+```bash
+python app.py
+```
+Sohbet içinde `/olustur` yazarak üretimi başlat, `/cik` ile çık.
+
+Android projesi üretip debug APK derlemek:
+```bash
+python app.py "Çevrimdışı çalışan bir not uygulaması yap" --output BenimUygulamam --build-apk
+```
+
+Ayarlar:
+```bash
+export KOD_MODEL_URL="http://127.0.0.1:8081/v1/chat/completions"
 export KOD_MODEL_NAME="deepseek-coder"
-python app.py "Kullanıcıların kayıt olabildiği basit bir not uygulaması yap"
 ```
 
-İsteğe bağlı çıktı klasörü:
-
-```bash
-python app.py "Basit bir web sitesi yap" --output benim_sitem
-```
-
-## Güvenlik
-
-- Üretilen dosyalar otomatik çalıştırılmaz.
-- Var olan dosyaların üzerine yazılmaz.
-- Mutlak yollar ve `..` içeren yollar reddedilir.
-- Tek istekte en fazla 20 dosya; dosya başına en fazla 100 KB kabul edilir.
-- Bu ilk sürüm test, APK derleme veya otomatik hata düzeltme yapmaz; bunlar sonraki aşamalardır.
-
-## Model bilgisi
-
-DeepSeek-Coder'ın farklı boyutları vardır. Model ağırlıkları ve model lisansı, bu depodaki kaynak kod lisansından ayrıdır. Kullandığın modelin kendi lisansını ve donanım gereksinimini kontrol et.
+## Önemli notlar
+- Model ağırlıkları bu depoya dahil değildir; ayrıca edinilip bir model sunucusunda çalıştırılmalıdır.
+- APK derlemesi Android SDK/Gradle gerektirir. Android telefonda derleme, RAM ve depolama sınırlarına takılabilir.
+- `--build-apk` Gradle derleme betiklerini çalıştırır. Yalnızca güvendiğin, gözden geçirdiğin projelerde kullan.
+- Üretilen dosyalar mevcut dosyaların üzerine yazılmaz. Kodlar otomatik çalıştırılmaz; APK derlemesi yalnızca açıkça `--build-apk` seçildiğinde başlar.
+- İlk çıktı debug APK'dır; Play Store için imzalı release paketi değildir.
